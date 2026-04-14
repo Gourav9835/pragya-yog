@@ -1,0 +1,533 @@
+/* ==============================================================
+   CSS Variables & Global Reset
+============================================================== */
+:root {
+    --color-primary: #517156;    /* Muted Sage Green */
+    --color-primary-dark: #3b533e;
+    --color-primary-light: #e8efe9;
+    --color-accent: #c48c71;     /* Terracotta/Warm accent */
+    --color-text: #333333;
+    --color-text-light: #666666;
+    --color-background: #fdfbf7; /* Warm white/cream */
+    --color-background-alt: #f4efe6;
+    
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+    
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 12px 24px rgba(0,0,0,0.12);
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+body {
+    font-family: var(--font-body);
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    line-height: 1.6;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-primary-dark);
+}
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition);
+}
+ul {
+    list-style: none;
+}
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+.section-padding {
+    padding: 5rem 0;
+}
+.section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+.section-title h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+.section-title p {
+    color: var(--color-text-light);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+/* ==============================================================
+   Typography & Buttons
+============================================================== */
+.btn {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    border-radius: 30px;
+    font-weight: 500;
+    font-size: 1rem;
+    cursor: pointer;
+    text-align: center;
+    border: none;
+    transition: var(--transition);
+}
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+.btn-outline {
+    background-color: transparent;
+    border: 2px solid var(--color-primary);
+    color: var(--color-primary);
+}
+.btn-outline:hover {
+    background-color: var(--color-primary);
+    color: white;
+}
+/* ==============================================================
+   Navigation
+============================================================== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5%;
+    background-color: rgba(253, 251, 247, 0.95);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--color-primary-dark);
+}
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+.nav-links a {
+    font-weight: 500;
+    font-size: 1rem;
+    position: relative;
+}
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--color-accent);
+    transition: var(--transition);
+}
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+.hamburger {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+}
+.hamburger .line {
+    width: 25px;
+    height: 3px;
+    background-color: var(--color-primary-dark);
+    transition: var(--transition);
+}
+/* ==============================================================
+   Hero Section
+============================================================== */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: url('https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat;
+    text-align: center;
+}
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(45, 90, 39, 0.6), rgba(253, 251, 247, 0.2));
+}
+.hero-content {
+    position: relative;
+    z-index: 10;
+    max-width: 800px;
+    color: white;
+}
+.hero-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 2.5rem;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+}
+/* Page Headers (for non-home pages) */
+.page-header {
+    padding: 8rem 0 4rem;
+    text-align: center;
+    color: white;
+    position: relative;
+}
+.page-header h1 {
+    color: white;
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+/* ==============================================================
+   Sections (About, Benefits, Courses)
+============================================================== */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+.benefit-card {
+    background-color: white;
+    padding: 2.5rem 2rem;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+.benefit-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+.benefit-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 1.5rem;
+    background-color: var(--color-primary-light);
+    color: var(--color-primary-dark);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+/* Courses Section */
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2.5rem;
+}
+.course-card {
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+.course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+.course-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+.course-info {
+    padding: 2rem;
+}
+.course-info h3 {
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+.course-info p {
+    color: var(--color-text-light);
+    margin-bottom: 1.5rem;
+}
+/* ==============================================================
+   Forms & Booking
+============================================================== */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.form-group label {
+    font-weight: 500;
+    color: var(--color-text);
+}
+input, select, textarea {
+    padding: 0.8rem 1rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: var(--transition);
+    background-color: white;
+}
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(81, 113, 86, 0.2);
+}
+.error-msg {
+    color: #e74c3c;
+    font-size: 0.85rem;
+    display: none;
+    margin-top: 0.25rem;
+}
+.booking-container {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 4rem;
+    background: white;
+    padding: 3rem;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+}
+@media (max-width: 900px) {
+    .booking-container {
+        grid-template-columns: 1fr;
+    }
+}
+/* ==============================================================
+   CTA & Footer
+============================================================== */
+.cta-section {
+    background-color: var(--color-accent);
+    color: white;
+    text-align: center;
+    padding: 6rem 0;
+}
+.cta-section h2 {
+    color: white;
+    margin-bottom: 1rem;
+    font-size: 2.5rem;
+}
+footer {
+    background-color: var(--color-primary-dark);
+    color: white;
+    padding: 4rem 0 2rem;
+}
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 3rem;
+}
+.footer-brand h3 {
+    color: white;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+.footer-brand p {
+    color: rgba(255,255,255,0.8);
+}
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+.footer-links a {
+    color: rgba(255,255,255,0.8);
+}
+.footer-links a:hover {
+    color: white;
+    padding-left: 5px;
+}
+.social-icons {
+    display: flex;
+    gap: 1rem;
+}
+.social-icons a {
+    color: rgba(255,255,255,0.8);
+    background: rgba(255,255,255,0.1);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.social-icons a:hover {
+    background: var(--color-accent);
+    color: white;
+    transform: translateY(-3px);
+}
+/* ==============================================================
+   Animations
+============================================================== */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+/* ==============================================================
+   Responsive Queries
+============================================================== */
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+    .nav-links {
+        position: absolute;
+        right: -100%;
+        top: 100%;
+        background-color: rgba(253, 251, 247, 0.98);
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+        padding: 2rem 0;
+        box-shadow: 0 10px 10px rgba(0,0,0,0.05);
+        transition: 0.4s;
+    }
+    .nav-links.active {
+        right: 0;
+    }
+    .hamburger.toggle .line:nth-child(1) {
+        transform: rotate(-45deg) translate(-5px, 6px);
+    }
+    .hamburger.toggle .line:nth-child(2) {
+        opacity: 0;
+    }
+    .hamburger.toggle .line:nth-child(3) {
+        transform: rotate(45deg) translate(-5px, -6px);
+    }
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+    .footer-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    .social-icons {
+        justify-content: center;
+    }
+}
+/* Theme Customizer Variables */
+:root {
+    --bg-color: #ffffff;
+    --bg-alt: #f7f7f7;
+    --text-color: #333333;
+    --primary-color: #2e8b57; /* Default Green */
+}
+
+[data-theme="dark-zen"] {
+    --bg-color: #121212;
+    --bg-alt: #1e1e1e;
+    --text-color: #e0e0e0;
+    --primary-color: #d4af37; /* Gold */
+}
+
+[data-theme="sunset-calm"] {
+    --bg-color: #fff0e5;
+    --bg-alt: #ffe3d1;
+    --text-color: #4a2e1b;
+    --primary-color: #ff7e67; /* Orange/Pink */
+}
+
+[data-theme="ocean-flow"] {
+    --bg-color: #e0f7fa;
+    --bg-alt: #b2ebf2;
+    --text-color: #004d40;
+    --primary-color: #00838f; /* Blue/Cyan */
+}
+
+[data-theme="minimal-light"] {
+    --bg-color: #ffffff;
+    --bg-alt: #fafafa;
+    --text-color: #222222;
+    --primary-color: #666666; /* Gray */
+}
+/* Theme Panel */
+.theme-selector-panel {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--bg-alt);
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: var(--shadow-md);
+}
+
+/* Invalid fields */
+.invalid-input {
+    border: 2px solid red !important;
+    background-color: #ffecec;
+}
+
+/* Themes */
+[data-theme="dark-zen"] {
+    --bg-color: #121212;
+    --bg-alt: #1e1e1e;
+    --text-color: #e0e0e0;
+    --primary-color: #d4af37;
+}
+
+[data-theme="sunset-calm"] {
+    --bg-color: #fff0e5;
+    --bg-alt: #ffe3d1;
+    --text-color: #4a2e1b;
+    --primary-color: #ff7e67;
+}
+
+[data-theme="ocean-flow"] {
+    --bg-color: #e0f7fa;
+    --bg-alt: #b2ebf2;
+    --text-color: #004d40;
+    --primary-color: #00838f;
+}
+
+[data-theme="minimal-light"] {
+    --bg-color: #ffffff;
+    --bg-alt: #fafafa;
+    --text-color: #222222;
+    --primary-color: #666666;
+}
